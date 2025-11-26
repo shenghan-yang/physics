@@ -3,424 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sheng-Han Yang | Physics Researcher</title>
+    <title>Sheng-Han Yang | Researcher</title>
+    
+    <meta property="og:title" content="Sheng-Han Yang">
+    <meta property="og:description" content="Physics Researcher specializing in Surface Physics & Nanomaterials.">
+    <meta property="og:image" content="image_1.png">
+    <meta property="og:type" content="website">
+
     <style>
-        /* --- 1. Global Variables & Reset --- */
+        /* --- Apple "Pro" Design System (深空灰與極簡黑) --- */
         :root {
-            /* Theme: Sage Green & Clean Gray */
-            --primary-color: #557C6F;   /* Sage Green */
-            --secondary-color: #F2F7F5; /* Light Background */
-            --text-dark: #2C3E50;       /* Dark Text */
-            --text-light: #607D8B;      /* Muted Text */
-            --white: #ffffff;
-            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            --transition: all 0.3s ease;
+            --bg-color: #000000;       /* 純黑背景 */
+            --section-bg: #161617;     /* 深灰區塊背景 */
+            --text-main: #f5f5f7;      /* 主要文字白 */
+            --text-secondary: #86868b; /* 次要文字灰 */
+            --accent: #2997ff;         /* 蘋果藍 */
+            --border: #333336;         /* 邊框色 */
+            --max-width: 1000px;       /* 最大寬度限制 */
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: var(--font-main);
-            color: var(--text-dark);
-            line-height: 1.6;
-            background-color: var(--white);
-            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            -webkit-font-smoothing: antialiased; /* 讓字體更細緻 */
+            line-height: 1.5;
         }
 
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+        a:hover { opacity: 0.7; }
 
-        /* --- 2. Navigation --- */
+        /* --- 導覽列 (毛玻璃效果) --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 1.2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            height: 52px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
             z-index: 1000;
-            box-shadow: 0 1px 10px rgba(0,0,0,0.05);
-            backdrop-filter: blur(8px);
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            letter-spacing: 1px;
-        }
-
-        .nav-links { display: flex; gap: 2rem; }
-        .nav-links a {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-dark);
-            transition: var(--transition);
-            position: relative;
-        }
-        
-        .nav-links a::after {
-            content: ''; position: absolute; width: 0; height: 2px;
-            bottom: -5px; left: 0; background: var(--primary-color);
-            transition: width 0.3s;
-        }
-        
-        .nav-links a:hover::after { width: 100%; }
-        .nav-links a:hover { color: var(--primary-color); }
-
-        /* --- 3. Section Styling --- */
-        section {
-            padding: 6rem 10%;
-            min-height: auto;
-        }
-
-        h2 {
-            font-size: 2.2rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            font-weight: 300;
-            color: var(--primary-color);
-            position: relative;
-        }
-        
-        h2::after {
-            content: ''; display: block; width: 40px; height: 3px;
-            background: var(--primary-color); margin: 15px auto 0;
-        }
-
-        /* --- 4. Hero Section --- */
-        #hero {
-            height: 100vh;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, #fff 100%);
-            padding-top: 80px;
         }
 
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            opacity: 0; animation: fadeInUp 1s forwards 0.3s;
+        .nav-inner {
+            width: 100%;
+            max-width: var(--max-width);
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 500;
         }
 
-        .hero-content h3 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-            opacity: 0; animation: fadeInUp 1s forwards 0.6s;
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: #d1d1d6; }
+        .nav-links a:hover { color: #fff; }
+
+        /* --- 通用版面設定 --- */
+        section {
+            padding: 100px 24px;
+            max-width: var(--max-width);
+            margin: 0 auto;
         }
 
-        .hero-content p {
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-            color: var(--text-light);
-            font-size: 1.1rem;
-            opacity: 0; animation: fadeInUp 1s forwards 0.9s;
+        .section-header {
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 2.5rem;
-            background-color: var(--primary-color);
-            color: var(--white);
-            border-radius: 50px;
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Hero 區塊 (左文右圖) --- */
+        #hero {
+            display: flex;
+            flex-direction: row; 
+            align-items: center;
+            justify-content: space-between;
+            min-height: 90vh;
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 550px;
+            padding-right: 40px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; 
+            animation: fadeUp 0.8s forwards 0.8s;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .hero-eyebrow {
+            color: var(--accent);
             font-weight: 600;
-            transition: var(--transition);
-            opacity: 0; animation: fadeInUp 1s forwards 1.2s;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 14px;
+            margin-bottom: 16px;
+            opacity: 0; animation: fadeUp 0.8s forwards 0.2s;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(85, 124, 111, 0.25);
-            background-color: #46665b;
+        .hero-title {
+            font-size: 72px;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #fff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0; animation: fadeUp 0.8s forwards 0.4s;
         }
 
-        /* --- 5. About & Timeline --- */
-        .about-grid {
+        .hero-desc {
+            font-size: 24px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.4;
+            opacity: 0; animation: fadeUp 0.8s forwards 0.6s;
+        }
+
+        /* --- 個人簡介 (Profile) --- */
+        .profile-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            gap: 60px;
             align-items: start;
         }
 
-        .about-text p { margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.05rem; }
-        .highlight { color: var(--primary-color); font-weight: 600; }
+        .profile-text p { color: var(--text-secondary); font-size: 17px; margin-bottom: 24px; }
+        .edu-item { margin-bottom: 30px; }
+        .edu-degree { font-size: 18px; font-weight: 600; color: var(--text-main); }
+        .edu-school { font-size: 16px; color: var(--text-secondary); margin-top: 4px; }
 
-        .timeline-item {
-            border-left: 2px solid var(--primary-color);
-            padding-left: 1.5rem;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: ''; position: absolute; left: -6px; top: 5px;
-            width: 10px; height: 10px; background: var(--white);
-            border: 2px solid var(--primary-color); border-radius: 50%;
-        }
-
-        .timeline-date { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.2rem; }
-        .timeline-title { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); }
-        .timeline-desc { font-size: 0.95rem; color: var(--text-light); margin-top: 0.5rem; }
-
-        /* --- 6. Skills --- */
-        #skills { background-color: var(--secondary-color); }
+        /* --- 研究專案 (Bento Grid) --- */
+        .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
         
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
+        .card {
+            background: var(--section-bg); padding: 40px; border-radius: 24px;
+            transition: transform 0.4s ease; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px;
         }
-
-        .skill-category {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 12px;
-            width: 45%;
-            min-width: 300px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-        }
-
-        .skill-category h3 { margin-bottom: 1.5rem; color: var(--primary-color); text-align: center; }
+        .card:hover { transform: scale(1.015); background: #1c1c1e; }
+        .card.wide { grid-column: span 2; }
         
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;}
-        .skill-tag {
-            padding: 0.4rem 1rem;
-            background: #eef4f2;
-            color: var(--text-dark);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid #dae8e2;
-        }
+        .card-category { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .card-title { font-size: 28px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+        .card-desc { font-size: 16px; color: var(--text-secondary); line-height: 1.6; }
 
-        /* --- 7. Projects --- */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--white);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #eee;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
-        }
-
-        .card-body { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;}
-        
-        .card-category { 
-            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; 
-            color: var(--primary-color); margin-bottom: 0.8rem; display: block; font-weight: 700;
-        }
-        
-        .card-title { font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-dark); }
-        .card-desc { font-size: 0.95rem; color: var(--text-light); margin-bottom: 1.5rem; flex-grow: 1; }
-
-        /* --- 8. Contact --- */
-        #contact { text-align: center; background: var(--white); }
-        
-        .contact-box {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 2rem;
-            border: 1px solid #eee;
-            border-radius: 12px;
-            background: #fafafa;
-        }
-
-        .contact-email {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin: 1rem 0;
-            display: block;
-            transition: var(--transition);
-        }
-        
-        .contact-email:hover { color: #46665b; }
+        /* --- 技術規格 (Specs) --- */
+        .specs-list { display: grid; grid-template-columns: 1fr; }
+        .spec-item { display: grid; grid-template-columns: 200px 1fr; padding: 24px 0; border-bottom: 1px solid var(--border); }
+        .spec-label { font-size: 16px; font-weight: 600; color: var(--text-main); }
+        .spec-content { font-size: 16px; color: var(--text-secondary); font-family: "SF Mono", Menlo, monospace; }
 
         /* --- Footer --- */
-        footer {
-            background: var(--text-dark);
-            color: #aaa;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.9rem;
-        }
+        footer { text-align: center; padding: 80px 0; border-top: 1px solid var(--border); margin-top: 60px; }
+        .contact-link { font-size: 24px; font-weight: 600; color: var(--accent); }
 
-        /* --- Keyframes --- */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* --- 動畫設定 --- */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* --- Responsive --- */
-        @media (max-width: 768px) {
-            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .hero-content h1 { font-size: 2.5rem; }
-            section { padding: 4rem 5%; }
-            .nav-links { display: none; } /* Simplified for mobile */
-            .skill-category { width: 100%; }
+        /* --- 手機版響應式設計 (RWD) --- */
+        @media (max-width: 900px) {
+            #hero { flex-direction: column; text-align: center; padding-top: 100px; height: auto; }
+            .hero-content { padding-right: 0; margin-bottom: 40px; align-items: center; }
+            .hero-title { font-size: 48px; }
+            .hero-image-container { width: 100%; }
+            .hero-image { max-width: 80%; }
+            
+            .profile-grid, .bento-grid, .spec-item { grid-template-columns: 1fr; }
+            .card.wide { grid-column: span 1; }
+            .spec-label { margin-bottom: 8px; color: var(--text-secondary); font-size: 14px; }
+            .spec-content { color: var(--text-main); }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">S.H. YANG</div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Research</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div class="nav-inner">
+            <div style="font-weight: 700; letter-spacing: 1px;">S.H. YANG</div>
+            <div class="nav-links">
+                <a href="#profile">Profile</a>
+                <a href="#research">Research</a>
+                <a href="#specs">Specs</a>
+                <a href="mailto:youngsh31@gmail.com">Contact</a>
+            </div>
+        </div>
     </nav>
 
     <section id="hero">
         <div class="hero-content">
-            <h1>Sheng-Han Yang</h1>
-            <h3>Physics Researcher | Nanomaterials Specialist</h3>
-            <p>Specializing in Surface Physics, Nano-materials, and Optoelectric Systems.</p>
-            <a href="#contact" class="btn">Get in Touch</a>
+            <div class="hero-eyebrow">Physics Researcher</div>
+            <h1 class="hero-title">Exploring the<br>Nanoscale Frontier.</h1>
+            <p class="hero-desc">
+                Specialized in Surface Physics, UHV-TEM Instrumentation, and Low-dimensional Material analysis.
+            </p>
+        </div>
+        <div class="hero-image-container">
+            <img src="image_1.jpg.jpg" alt="Sheng-Han Yang Profile" class="hero-image">
         </div>
     </section>
 
-    <section id="about">
-        <h2>About & Experience</h2>
-        <div class="about-grid">
-            <div class="about-text">
-                <p>Hello, I am <strong>Sheng-Han Yang</strong>.</p>
-                <p>I hold a Master of Science in Physics from <span class="highlight">National Taiwan University (NTU)</span>, specializing in Surface Physics and Nano-materials[cite: 4, 6]. My research focuses on the optoelectronic conductivity of low-dimensional materials, utilizing advanced instrumentation like UHV-TEM[cite: 19].</p>
-                <p>With a strong foundation in experimental design and data analysis, I have successfully conducted research at <strong>Academia Sinica</strong> and led student organizations to international platforms[cite: 16, 29, 31]. I am passionate about solving complex scientific problems through rigorous experimentation and simulation.</p>
-                <div style="margin-top: 2rem;">
-                    <strong>Languages:</strong>
-                    <p>Mandarin (Native) / English (TOEIC 700) [cite: 22]</p>
-                </div>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">Sep 2022 - Jun 2024</div>
-                    <div class="timeline-title">M.S. in Physics | National Taiwan University</div>
-                    <div class="timeline-desc">GPA: 3.50/4.30 | Specialization: Surface Physics and Nano-materials [cite: 4, 6, 7]</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Mar 2022 - Aug 2022</div>
-                    <div class="timeline-title">Research Assistant | Academia Sinica</div>
-                    <div class="timeline-desc">Institute of Physics. Conducted research on optoelectronic conductivity and sample fabrication[cite: 16, 18, 19].</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Sep 2018 - Jan 2022</div>
-                    <div class="timeline-title">B.S. in Optoelectric Physics | PCCU</div>
-                    <div class="timeline-desc">Overall Score: 93.32 | Ranked: 1st/35 | Huagang Scholarship Recipient [cite: 9, 13, 37]</div>
-                </div>
-            </div>
+    <section id="profile">
+        <div class="section-header">
+            <h2 class="section-title">Professional Profile</h2>
         </div>
-    </section>
-
-    <section id="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills-container">
-            <div class="skill-category">
-                <h3>Experimental Techniques</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">UHV-TEM</span>
-                    <span class="skill-tag">2D Material Transfer</span>
-                    <span class="skill-tag">Optical System Design</span>
-                    <span class="skill-tag">Laser Setup</span>
-                    <span class="skill-tag">Sample Fabrication</span>
-                </div>
+        <div class="profile-grid">
+            <div class="profile-text">
+                <p>
+                    I am a Physics Researcher with a focus on <strong>Surface Physics</strong> and <strong>Nanomaterials</strong>. My expertise lies in bridging the gap between theoretical understanding and experimental observation.
+                </p>
+                <p>
+                    With extensive experience in UHV-TEM (Ultra-High Vacuum Transmission Electron Microscopy), I investigate the in-situ growth mechanisms of materials at the atomic scale. I combine this with strong data analysis skills in Python to derive meaningful insights from complex experiments.
+                </p>
             </div>
-            <div class="skill-category">
-                <h3>Software & Analysis</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">SolidWorks</span>
-                    <span class="skill-tag">Zemax</span>
-                    <span class="skill-tag">ImageJ</span>
-                    <span class="skill-tag">Essential Macleod</span>
+            <div class="education-block">
+                <div class="edu-item">
+                    <div class="edu-degree">M.S. in Physics</div>
+                    <div class="edu-school">National Taiwan University (NTU)</div>
+                    <div style="color: var(--text-secondary); font-size: 14px; margin-top: 5px;">2022 - 2024</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-degree">Research Assistant</div>
+                    <div class="edu-school">Academia Sinica, Institute of Physics</div>
+                    <div style="color: var(--text-secondary); font-size: 14px; margin-top: 5px;">Surface & NanoScience Laboratory</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-degree">B.S. in Optoelectric Physics</div>
+                    <div class="edu-school">Chinese Culture University (PCCU)</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="projects">
-        <h2>Research & Projects</h2>
-        <div class="project-grid">
-            <div class="project-card">
-                <div class="card-body">
-                    <span class="card-category">Master's Thesis</span>
-                    <h3 class="card-title">Gold Nanoparticles Growth on WS₂</h3>
+    <section id="research">
+        <div class="section-header">
+            <h2 class="section-title">Selected Research</h2>
+        </div>
+        <div class="bento-grid">
+            <div class="card wide">
+                <div>
+                    <span class="card-category">Nanomaterial Dynamics</span>
+                    <h3 class="card-title">Gold Nanoparticles on WS₂</h3>
                     <p class="card-desc">
-                        Investigated the in-situ growth of gold nanoparticles on suspended WS₂ under controlled conditions. Utilized UHV-TEM for real-time observation and analyzed nanoparticle formation mechanisms[cite: 24, 25, 26].
+                        Conducted an in-situ study utilizing UHV-TEM to observe the real-time growth mechanisms of gold nanoparticles on suspended Tungsten Disulfide (WS₂). The research provided critical insights into interface interactions in low-dimensional materials.
                     </p>
-                    <div class="skill-tags" style="justify-content: flex-start;">
-                        <span class="skill-tag">TEM</span>
-                        <span class="skill-tag">Nano-materials</span>
-                    </div>
                 </div>
             </div>
-
-            <div class="project-card">
-                <div class="card-body">
-                    <span class="card-category">Bachelor's Thesis</span>
-                    <h3 class="card-title">Portable SPR Sensing Module</h3>
+            <div class="card">
+                <div>
+                    <span class="card-category">Device Engineering</span>
+                    <h3 class="card-title">Portable SPR Module</h3>
                     <p class="card-desc">
-                        Developed a low-cost, portable Surface Plasmon Resonance (SPR) sensing module using 3D printing technology. Optimized the optical system through simulation and modeling[cite: 27].
+                        Developed a low-cost, portable Surface Plasmon Resonance sensing module. Integrated 3D printing technology with rigorous optical simulation (Zemax) to optimize system performance.
                     </p>
-                    <div class="skill-tags" style="justify-content: flex-start;">
-                        <span class="skill-tag">3D Printing</span>
-                        <span class="skill-tag">Optics</span>
-                    </div>
                 </div>
             </div>
-
-            <div class="project-card">
-                <div class="card-body">
-                    <span class="card-category">Leadership</span>
-                    <h3 class="card-title">Secretary of TPSA (2023-2024)</h3>
+            <div class="card">
+                <div>
+                    <span class="card-category">Management</span>
+                    <h3 class="card-title">TPSA Secretary</h3>
                     <p class="card-desc">
-                        Served as Secretary of the Taiwan Physics Students Association. Facilitated TPSA's inclusion in the International Association of Physics Students (IAPS) and represented the organization at the DPG Conference in Berlin[cite: 29, 31, 32].
+                        Facilitated the inclusion of TPSA into the International Association of Physics Students (IAPS) and fostered global academic connections at the DPG Conference in Berlin.
                     </p>
-                    <div class="skill-tags" style="justify-content: flex-start;">
-                        <span class="skill-tag">Management</span>
-                        <span class="skill-tag">Intl. Relations</span>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <h2>Get In Touch</h2>
-        <div class="contact-box">
-            <p>Open to opportunities in Physics Research, Optoelectric Engineering, or related fields.</p>
-            <a href="mailto:youngsh31@gmail.com" class="contact-email">youngsh31@gmail.com</a>
-            <p style="margin-top: 1rem; color: #888;">Cell: (+886) 922-362-216 [cite: 2]</p>
+    <section id="specs">
+        <div class="section-header">
+            <h2 class="section-title">Technical Specifications</h2>
+        </div>
+        <div class="specs-list">
+            <div class="spec-item">
+                <div class="spec-label">Instrumentation</div>
+                <div class="spec-content">UHV-TEM, 2D Material Transfer, Laser System Setup</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Analysis & Code</div>
+                <div class="spec-content">Python, ImageJ, OriginLab, Data Visualization</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Simulation</div>
+                <div class="spec-content">Zemax, Essential Macleod, SolidWorks</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Languages</div>
+                <div class="spec-content">Mandarin (Native), English (Professional Working)</div>
+            </div>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2024 Sheng-Han Yang. All Rights Reserved.</p>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">Open for research collaborations.</p>
+        <a href="mailto:youngsh31@gmail.com" class="contact-link">youngsh31@gmail.com</a>
+        <p style="margin-top: 40px; font-size: 12px; color: #555;">&copy; 2024 Sheng-Han Yang. All rights reserved.</p>
     </footer>
 
 </body>
